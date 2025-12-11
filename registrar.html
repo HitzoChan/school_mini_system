@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Dashboard - School Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f7fafc;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon i {
+            color: white;
+            font-size: 22px;
+        }
+
+        .logo-text h4 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .logo-text p {
+            margin: 0;
+            font-size: 12px;
+            color: #a0aec0;
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+
+        .menu-item {
+            padding: 12px 25px;
+            color: #4a5568;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: #edf2f7;
+            color: #3182ce;
+            border-left: 3px solid #3182ce;
+        }
+
+        .menu-item i {
+            font-size: 18px;
+            width: 25px;
+        }
+
+        .top-navbar {
+            position: fixed;
+            left: 260px;
+            top: 0;
+            right: 0;
+            height: 70px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 999;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #f7fafc;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        .top-navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .navbar-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #f7fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .navbar-icon:hover {
+            background: #edf2f7;
+        }
+
+        .badge-notification {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #f56565;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            margin-top: 70px;
+            padding: 30px;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .page-header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-icon.blue {
+            background: #e6f2ff;
+            color: #3182ce;
+        }
+
+        .stat-icon.green {
+            background: #e6ffed;
+            color: #38a169;
+        }
+
+        .stat-icon.purple {
+            background: #f3e8ff;
+            color: #805ad5;
+        }
+
+        .stat-icon.orange {
+            background: #fff5e6;
+            color: #ed8936;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border: none;
+        }
+
+        .card-header-custom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-header-custom h5 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 0;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.4);
+        }
+
+        table {
+            width: 100%;
+        }
+
+        .table thead th {
+            background: #f7fafc;
+            border: none;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 15px;
+            text-transform: uppercase;
+        }
+
+        .table tbody td {
+            padding: 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .badge-custom {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .badge-warning {
+            background: #feebc8;
+            color: #7c2d12;
+        }
+
+        .badge-danger {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .btn-action {
+            padding: 6px 15px;
+            border-radius: 6px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 5px;
+        }
+
+        .btn-view {
+            background: #3182ce;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #2c5282;
+        }
+
+        .btn-edit {
+            background: #ed8936;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #dd6b20;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            border-color: #3182ce;
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.15);
+        }
+
+        .action-btn i {
+            font-size: 30px;
+            color: #3182ce;
+            margin-bottom: 10px;
+        }
+
+        .action-btn p {
+            margin: 0;
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 14px;
+        }
+
+        .chart-container {
+            height: 250px;
+            margin-top: 20px;
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 20px 25px;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 15px;
+        }
+
+        .form-control:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="logo-text">
+                    <h4>EduManage</h4>
+                    <p>Registrar Portal</p>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item active">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-user-plus"></i>
+                <span>Student Registration</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-users"></i>
+                <span>Student Records</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-book"></i>
+                <span>Enrollment</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-certificate"></i>
+                <span>Certificates</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-file-alt"></i>
+                <span>Reports</span>
+            </a>
+            <a href="#" class="menu-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+            <a href="index.html" class="menu-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Top Navbar -->
+    <div class="top-navbar">
+        <div class="search-bar position-relative">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search students, records...">
+        </div>
+        <div class="top-navbar-right">
+            <div class="navbar-icon">
+                <i class="fas fa-bell"></i>
+                <span class="badge-notification">5</span>
+            </div>
+            <div class="navbar-icon">
+                <i class="fas fa-envelope"></i>
+                <span class="badge-notification">3</span>
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar">AB</div>
+                <div>
+                    <div style="font-weight: 600; font-size: 14px;">Aron Binas</div>
+                    <div style="font-size: 12px; color: #a0aec0;">Registrar</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Registrar Dashboard 📋</h1>
+            <p>Manage student records and enrollment</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value">1,245</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-icon blue">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value">856</div>
+                        <div class="stat-label">Enrolled This Year</div>
+                    </div>
+                    <div class="stat-icon green">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value">45</div>
+                        <div class="stat-label">Pending Enrollment</div>
+                    </div>
+                    <div class="stat-icon orange">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">New Today</div>
+                    </div>
+                    <div class="stat-icon purple">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Student Records -->
+                <div class="card">
+                    <div class="card-header-custom">
+                        <h5>Recent Student Registrations</h5>
+                        <button class="btn-primary-custom" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+                            <i class="fas fa-user-plus me-2"></i>Add New Student
+                        </button>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Student No.</th>
+                                <th>Name</th>
+                                <th>Grade & Section</th>
+                                <th>Status</th>
+                                <th>Date Registered</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2024-0001</td>
+                                <td>Jonel Albino</td>
+                                <td>Third Year-Section B</td>
+                                <td><span class="badge-custom badge-success">Enrolled</span></td>
+                                <td>Nov 15, 2024</td>
+                                <td>
+                                    <button class="btn-action btn-view">View</button>
+                                    <button class="btn-action btn-edit">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2024-0002</td>
+                                <td>Trisha Morcilla</td>
+                                <td>Third Year-Section B</td>
+                                <td><span class="badge-custom badge-success">Enrolled</span></td>
+                                <td>Nov 16, 2024</td>
+                                <td>
+                                    <button class="btn-action btn-view">View</button>
+                                    <button class="btn-action btn-edit">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2024-0003</td>
+                                <td>Clarita Deguzman</td>
+                                <td>Third Year-Section B</td>
+                                <td><span class="badge-custom badge-warning">Pending</span></td>
+                                <td>Nov 17, 2024</td>
+                                <td>
+                                    <button class="btn-action btn-view">View</button>
+                                    <button class="btn-action btn-edit">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2024-0004</td>
+                                <td>Rex Bismanos</td>
+                                <td>Third Year-Section B</td>
+                                <td><span class="badge-custom badge-success">Enrolled</span></td>
+                                <td>Nov 18, 2024</td>
+                                <td>
+                                    <button class="btn-action btn-view">View</button>
+                                    <button class="btn-action btn-edit">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Enrollment Statistics -->
+                <div class="card">
+                    <div class="card-header-custom">
+                        <h5>Enrollment Overview by Grade Level</h5>
+                        <select class="form-select" style="width: auto; border-radius: 8px;">
+                            <option>Academic Year 2024-2025</option>
+                            <option>Academic Year 2023-2024</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="enrollmentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card-header-custom">
+                        <h5>Quick Actions</h5>
+                    </div>
+                    <div class="quick-actions">
+                        <div class="action-btn" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+                            <i class="fas fa-user-plus"></i>
+                            <p>Register Student</p>
+                        </div>
+                        <div class="action-btn">
+                            <i class="fas fa-book"></i>
+                            <p>Enroll Student</p>
+                        </div>
+                        <div class="action-btn">
+                            <i class="fas fa-certificate"></i>
+                            <p>Generate Certificate</p>
+                        </div>
+                        <div class="action-btn">
+                            <i class="fas fa-file-alt"></i>
+                            <p>Generate Report</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Tasks -->
+                <div class="card">
+                    <div class="card-header-custom">
+                        <h5>Pending Tasks</h5>
+                    </div>
+                    <div style="font-size: 14px;">
+                        <div style="padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+                            <i class="fas fa-exclamation-circle" style="color: #ed8936; margin-right: 8px;"></i>
+                            <strong>45 pending enrollments</strong>
+                            <div style="font-size: 12px; color: #a0aec0; margin-top: 4px;">Requires approval</div>
+                        </div>
+                        <div style="padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+                            <i class="fas fa-file-alt" style="color: #3182ce; margin-right: 8px;"></i>
+                            <strong>12 incomplete documents</strong>
+                            <div style="font-size: 12px; color: #a0aec0; margin-top: 4px;">Follow up needed</div>
+                        </div>
+                        <div style="padding: 12px 0;">
+                            <i class="fas fa-certificate" style="color: #38a169; margin-right: 8px;"></i>
+                            <strong>8 certificates to issue</strong>
+                            <div style="font-size: 12px; color: #a0aec0; margin-top: 4px;">Ready for release</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Integration Status -->
+                <div class="card">
+                    <div class="card-header-custom">
+                        <h5>System Integration</h5>
+                    </div>
+                    <div style="font-size: 14px;">
+                        <div style="padding: 12px 0; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                            <span><i class="fas fa-sync" style="color: #38a169; margin-right: 8px;"></i>Cashier Module</span>
+                            <span class="badge-custom badge-success">Synced</span>
+                        </div>
+                        <div style="padding: 12px 0; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                            <span><i class="fas fa-sync" style="color: #38a169; margin-right: 8px;"></i>Teacher Module</span>
+                            <span class="badge-custom badge-success">Synced</span>
+                        </div>
+                        <div style="padding: 12px 0; display: flex; justify-content: space-between; align-items: center;">
+                            <span><i class="fas fa-database" style="color: #3182ce; margin-right: 8px;"></i>Database</span>
+                            <span class="badge-custom badge-success">Connected</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div class="modal fade" id="addStudentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Register New Student</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>First Name</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Last Name</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Date of Birth</label>
+                                    <input type="date" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Gender</label>
+                                    <select class="form-control" required>
+                                        <option value="">Select Gender</option>
+                                        <option>Male</option>
+                                        <option>Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Grade Level</label>
+                                    <select class="form-control" required>
+                                        <option value="">Select Grade</option>
+                                        <option>FIRST YEAR</option>
+                                        <option>SECOND YEAR</option>
+                                        <option>THIRD YEAR</option>
+                                        <option>FOUR YEAR</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Section</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <textarea class="form-control" rows="2" required></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Contact Number</label>
+                                    <input type="tel" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Guardian Name</label>
+                                    <input type="text" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Guardian Contact</label>
+                                    <input type="tel" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn-primary-custom ms-2">Register Student</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Enrollment Chart
+        const ctx = document.getElementById('enrollmentChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Grade 7', 'Grade 8', 'Grade 9', 'Grade 10'],
+                datasets: [{
+                    label: 'Enrolled Students',
+                    data: [245, 198, 215, 198],
+                    backgroundColor: '#3182ce',
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
